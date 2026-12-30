@@ -31,6 +31,6 @@ Results are saved in `results/` (on Kaggle: `/kaggle/working/results`).
 
 ## Team Contributions
 
-- Mahnoor237: Benchmark script and Ollama integration
-- azwerraza: Prompt design and evaluation metrics
+- azwerraza: Benchmark script and Ollama integration
+- Mahnoor237: Prompt design and evaluation metrics
 - muniza332: Results analysis, charts, PDF report and documentation
