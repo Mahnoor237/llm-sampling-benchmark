@@ -28,3 +28,7 @@ Benchmarking LLM sampling parameters (Temperature, Top-K, Top-P) using Ollama an
 Results are saved in `results/` (on Kaggle: `/kaggle/working/results`).
 
 **Note:** A full or `--quick` run overwrites the saved results. Back them up first.
+
+## Contribution
+
+Benchmark project documentation reviewed and updated as part of collaborative development.
