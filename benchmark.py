@@ -51,6 +51,10 @@ SWEEPS = {
     "top_p": [0.1, 0.5, 0.9, 1.0],
 }
 
+# Sweeps: one parameter changes at a time, the others stay at BASELINE.
+# temperature = randomness, top_k = number of word choices,
+# top_p = probability limit for word choices.
+
 N_RUNS = 3
 NUM_PREDICT = 300  # max tokens per answer
 
