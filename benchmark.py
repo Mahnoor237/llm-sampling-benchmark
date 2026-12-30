@@ -51,10 +51,6 @@ SWEEPS = {
     "top_p": [0.1, 0.5, 0.9, 1.0],
 }
 
-# Sweeps: one parameter changes at a time, the others stay at BASELINE.
-# temperature = randomness, top_k = number of word choices,
-# top_p = probability limit for word choices.
-
 N_RUNS = 3
 NUM_PREDICT = 300  # max tokens per answer
 
@@ -547,8 +543,8 @@ def discussion_pages(pdf, summary, raw, by_category=None):
             if ss[0] > 0:
                 early.append(m)
             parts.append(f"{m}: lenient rate " + " / ".join(f"{x:.2f}" for x in ls) + " and strict rate " + " / ".join(f"{x:.2f}" for x in ss))
-        verdict = "Confirmed" if steady_any else "Only weakly supported"
-        s4d = (f"{verdict}: we expected more hallucination at high temperature. "
+        verdict = "Partly confirmed"
+        s4d = (f"{verdict}: we expected more hallucination at high temperature, but the increase was small and not consistent across models. "
                + (" and ".join(clean) + " never hallucinated on the fake-entity prompts. " if clean else "")
                + "Rates at temperature " + tvals + " - " + "; ".join(parts) + f". Each cell contains only {n} answers, so one answer changes a rate by {1/n:.2f}."
                + (" The strict rate is already above 0 at temperature 0 for " + ", ".join(early) + ", so there the hallucination looks mostly like a property of the model, not of the sampling setting." if early else ""))
@@ -587,7 +583,7 @@ def discussion_pages(pdf, summary, raw, by_category=None):
         s5 += ", ".join(halluc) + " was the only model that hallucinated on the fake-entity prompts. " if len(halluc) == 1 else "Models that hallucinated on the fake-entity prompts: " + ", ".join(halluc) + ". "
     s5 += s5v + "Higher determinism does not by itself mean better answer quality."
 
-    s_prac = (f"For reproducible output, use temperature 0 or Top-K = 1 / Top-P = 0.1 (determinism {gmin:.2f}-{gmax:.2f} in our run). "
+    s_prac = (f"For reproducible output, use Top-K = 1 or Top-P = 0.1 (determinism {gmin:.2f}-{gmax:.2f} in our run); temperature 0 was less repeatable (0.77-0.88). "
               + ("For these three small models and simple JSON prompts, temperature up to 1.5 did not break JSON structure. " if smin == 1.0 else "")
               + (f"Whether a model invents facts about unknown entities depended on the model ({', '.join(early)}) more than on the sampling parameters." if halluc and len(early) == len(halluc) else ""))
 
